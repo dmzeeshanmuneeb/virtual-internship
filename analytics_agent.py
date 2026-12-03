@@ -1,4 +1,3 @@
-
 import json
 import re
 from collections import Counter, defaultdict
@@ -16,6 +15,9 @@ INTERVIEW_FILE = "interview_responses.json"
 TEST_FILE = "product_testing_results.json"
 JOURNEY_FILE = "user_journeys.json"
 OUTPUT_FILE = "analytics_results.json"
+
+FAILED_STATUS = "generation_failed"
+MIN_RELIABLE_SAMPLE = 30  # below this, results are only exploratory
 
 SCORE_FIELDS = {
     "usability": "usability_score",
@@ -121,6 +123,64 @@ def normalize_text(value):
 
 
 # ============================================================
+# DATA QUALITY
+# ============================================================
+
+def is_failed_test(test):
+    """A test is failed if generation failed or it has no valid scores."""
+
+    if normalize_text(test.get("task_success", "")).lower() == FAILED_STATUS:
+        return True
+
+    return not any(
+        isinstance(test.get(field), (int, float))
+        for field in SCORE_FIELDS.values()
+    )
+
+
+def split_tests(tests):
+    """Return (valid_tests, failed_tests)."""
+
+    valid, failed = [], []
+
+    for test in tests:
+        (failed if is_failed_test(test) else valid).append(test)
+
+    return valid, failed
+
+
+def build_data_quality(total_tests, valid_tests, failed_tests):
+    valid_count = len(valid_tests)
+
+    warnings = []
+
+    if failed_tests:
+        warnings.append(
+            f"{len(failed_tests)} of {total_tests} product tests failed to "
+            "generate and were excluded from all averages."
+        )
+
+    if valid_count < MIN_RELIABLE_SAMPLE:
+        warnings.append(
+            f"Only {valid_count} valid test(s). Fewer than "
+            f"{MIN_RELIABLE_SAMPLE} is too small to detect reliable "
+            "patterns; treat results as exploratory."
+        )
+
+    return {
+        "total_tests": total_tests,
+        "valid_tests": valid_count,
+        "failed_tests": len(failed_tests),
+        "failed_personas": [
+            item.get("persona_name", "Unknown") for item in failed_tests
+        ],
+        "minimum_reliable_sample": MIN_RELIABLE_SAMPLE,
+        "sample_size_adequate": valid_count >= MIN_RELIABLE_SAMPLE,
+        "warnings": warnings
+    }
+
+
+# ============================================================
 # SENTIMENT ANALYSIS
 # ============================================================
 
@@ -161,10 +221,15 @@ def build_sentiment_analysis(interviews, tests):
         for text in texts:
             sentiment_counts[analyze_sentiment(text)] += 1
 
+    # Only valid tests are analysed. The text fields below are the ones the
+    # product testing agent actually produces.
     for item in tests:
         texts = []
 
-        for key in ("feedback", "overall_feedback", "user_feedback"):
+        for key in (
+            "tester_summary", "simulated_observation",
+            "feedback", "overall_feedback", "user_feedback"
+        ):
             texts.extend(extract_strings(item.get(key, "")))
 
         for text in texts:
@@ -199,17 +264,11 @@ def build_scorecard(tests):
     scorecard = {}
 
     for dimension, field in SCORE_FIELDS.items():
-        values = []
-
-        for item in tests:
-            if field in item:
-                values.append(item[field])
-
         valid = []
 
-        for value in values:
+        for item in tests:
             try:
-                number = float(value)
+                number = float(item.get(field))
 
                 if 0 <= number <= 5:
                     valid.append(number)
@@ -338,8 +397,31 @@ def build_journey_analysis(journeys):
 # PRODUCT INSIGHTS
 # ============================================================
 
-def generate_insights(scorecard, pain_points, concerns, journeys):
+def generate_insights(scorecard, pain_points, concerns, journeys, data_quality):
     insights = []
+
+    if data_quality["failed_tests"]:
+        insights.append({
+            "type": "data_quality",
+            "category": "failed_tests",
+            "finding": (
+                f"{data_quality['failed_tests']} product test(s) failed to "
+                "generate and were excluded from the results."
+            ),
+            "priority": "high"
+        })
+
+    if not data_quality["sample_size_adequate"]:
+        insights.append({
+            "type": "data_quality",
+            "category": "sample_size",
+            "finding": (
+                f"Only {data_quality['valid_tests']} valid test(s); "
+                f"at least {data_quality['minimum_reliable_sample']} are "
+                "recommended before drawing conclusions."
+            ),
+            "priority": "medium"
+        })
 
     for dimension, details in scorecard.items():
         score = details["average"]
@@ -479,8 +561,12 @@ def run_analytics(
 
     personas = as_list(persona_data, "personas")
     interviews = as_list(interview_data, "interviews")
-    tests = as_list(test_data, "testing_results")
+    all_tests = as_list(test_data, "testing_results")
     journeys = as_list(journey_data, "journeys")
+
+    # Failed tests are separated first, so they never reach any metric.
+    tests, failed_tests = split_tests(all_tests)
+    data_quality = build_data_quality(len(all_tests), tests, failed_tests)
 
     # Scores
     scorecard = build_scorecard(tests)
@@ -490,7 +576,7 @@ def run_analytics(
         for dimension, details in scorecard.items()
     }
 
-    # Task outcomes
+    # Task outcomes (valid tests only)
     success_counts = Counter(
         normalize_text(item.get("task_success", "unknown")).lower()
         for item in tests
@@ -536,7 +622,8 @@ def run_analytics(
         scorecard,
         common_pain_points,
         common_concerns,
-        journey_analysis
+        journey_analysis,
+        data_quality
     )
 
     recommendations = generate_recommendations(
@@ -555,6 +642,7 @@ def run_analytics(
         "personas_generated": len(personas),
         "interviews_completed": len(interviews),
         "product_tests_completed": len(tests),
+        "product_tests_failed": len(failed_tests),
         "journeys_generated": len(journeys),
         "overall_findings": len(insights),
         "high_priority_findings": sum(
@@ -566,11 +654,21 @@ def run_analytics(
             if common_pain_points else None
         ),
         "overall_interpretation": (
+            "Exploratory results only. Sample size is too small for "
+            "reliable conclusions."
+            if not data_quality["sample_size_adequate"] else
             "Research produced potential product improvements."
             if insights else
             "Insufficient evidence for strong product conclusions."
         )
     }
+
+    limitations = [
+        "Synthetic personas do not represent measured real customers.",
+        "Sentiment classification uses simple keyword matching.",
+        "Recommendations are hypotheses requiring validation."
+    ]
+    limitations.extend(data_quality["warnings"])
 
     analytics = {
         "product": product_name,
@@ -579,10 +677,12 @@ def run_analytics(
         "generated_at": datetime.now(timezone.utc).isoformat(),
 
         # Existing output structure retained for compatibility.
+        # "completed_product_tests" now counts VALID tests only.
         "overview": {
             "total_personas": len(personas),
             "completed_interviews": len(interviews),
             "completed_product_tests": len(tests),
+            "failed_product_tests": len(failed_tests),
             "generated_journeys": len(journeys)
         },
 
@@ -599,6 +699,7 @@ def run_analytics(
         "common_recommendations": common_recommendations,
 
         # New analytics.
+        "data_quality": data_quality,
         "scorecard": scorecard,
         "persona_comparison": persona_comparison,
         "sentiment_analysis": sentiment,
@@ -610,12 +711,12 @@ def run_analytics(
         "methodology": {
             "data_type": "AI-generated synthetic research",
             "sentiment_method": "Keyword-based heuristic",
-            "scores_scale": "0 to 5",
-            "limitations": [
-                "Synthetic personas do not represent measured real customers.",
-                "Sentiment classification uses simple keyword matching.",
-                "Recommendations are hypotheses requiring validation."
-            ]
+            "scores_scale": "1 to 5",
+            "failed_test_handling": (
+                "Tests that failed to generate are excluded from all "
+                "averages and counts, and reported under data_quality."
+            ),
+            "limitations": limitations
         }
     }
 
@@ -623,6 +724,11 @@ def run_analytics(
 
     print("\nAnalytics generated successfully.")
     print(f"Saved to: {output_file}")
+
+    if data_quality["warnings"]:
+        print("\nData quality warnings:")
+        for warning in data_quality["warnings"]:
+            print(f"  - {warning}")
 
     print("\nExecutive summary:")
     print(json.dumps(executive_summary, indent=4))

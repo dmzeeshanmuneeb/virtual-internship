@@ -3,11 +3,17 @@ import re
 import ollama
 
 TESTER_MODEL = "llama3.2:3b"
+MAX_RETRIES = 3
 
 PRODUCT_FILE = "product_details.json"
 PERSONA_FILE = "generated_personas.json"
 INTERVIEW_FILE = "interview_responses.json"
 OUTPUT_FILE = "product_testing_results.json"
+
+SCORE_FIELDS = [
+    "usability_score", "ease_of_use_score",
+    "trust_score", "value_for_money_score"
+]
 
 
 def load_json(filename):
@@ -24,6 +30,7 @@ def ask_model(prompt):
     response = ollama.chat(
         model=TESTER_MODEL,
         messages=[{"role": "user", "content": prompt}],
+        format="json",
         options={"temperature": 0.5, "num_ctx": 4096}
     )
     return response["message"]["content"].strip()
@@ -39,7 +46,32 @@ def clean_json(text):
     return json.loads(text[start:end + 1])
 
 
-def test_product_for_persona(persona, interview, product):
+def build_failed_result(persona, product, error):
+    """Marker for a test that could not be generated.
+
+    Scores are None (not 3) so failed tests never pollute the averages.
+    """
+    persona_name = persona.get("name", "Unknown")
+    result = {
+        "persona_id": persona.get(
+            "persona_id", persona.get("id", persona_name)
+        ),
+        "persona_name": persona_name,
+        "task": f"Evaluate {product['feature_name']}",
+        "task_success": "generation_failed",
+        "pain_points": [],
+        "positive_points": [],
+        "recommendations": [],
+        "tester_summary": "Testing output could not be generated.",
+        "synthetic_data": True,
+        "generation_error": str(error),
+    }
+    for field in SCORE_FIELDS:
+        result[field] = None
+    return result
+
+
+def _build_prompt(persona, interview, product, previous_error=None):
     prompt = f"""
 You are a product usability testing agent. Create a simulated test evaluation
 for the product feature using the supplied fictional persona and interview.
@@ -79,22 +111,56 @@ Return only JSON in this exact general structure:
 Base the evaluation on the persona's characteristics and interview.
 Be balanced; do not give every persona high scores.
 """
-    result = clean_json(ask_model(prompt))
+    if previous_error:
+        prompt += f"""
+YOUR PREVIOUS ANSWER FAILED: {previous_error}
+Return ONLY a valid JSON object, with no extra text.
+"""
+    return prompt
 
-    score_fields = [
-        "usability_score", "ease_of_use_score",
-        "trust_score", "value_for_money_score"
-    ]
-    for field in score_fields:
+
+def _validate_result(result):
+    """Raise ValueError if the model output is unusable."""
+    for field in SCORE_FIELDS:
         try:
-            result[field] = max(1, min(5, int(result.get(field, 3))))
-        except (TypeError, ValueError):
-            result[field] = 3
+            value = int(result[field])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Missing or invalid score: {field}")
+        if not 1 <= value <= 5:
+            raise ValueError(f"Score out of range (1-5): {field}")
+        result[field] = value
 
-    result["persona_id"] = persona.get("persona_id", persona.get("id", persona.get("name")))
-    result["persona_name"] = persona.get("name", "Unknown")
-    result["synthetic_data"] = True
-    return result
+    allowed = {"success", "partial", "failure"}
+    success = str(result.get("task_success", "")).strip().lower()
+    if success not in allowed:
+        raise ValueError("task_success must be success, partial or failure")
+    result["task_success"] = success
+
+
+def test_product_for_persona(persona, interview, product):
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            prompt = _build_prompt(persona, interview, product, last_error)
+            result = clean_json(ask_model(prompt))
+            _validate_result(result)
+
+            result["persona_id"] = persona.get(
+                "persona_id", persona.get("id", persona.get("name"))
+            )
+            result["persona_name"] = persona.get("name", "Unknown")
+            result["synthetic_data"] = True
+            return result
+
+        except Exception as error:
+            last_error = error
+            print(
+                f"[retry {attempt}/{MAX_RETRIES}] Test failed for "
+                f"{persona.get('name', 'Unknown')}: {error}"
+            )
+
+    return build_failed_result(persona, product, last_error)
 
 
 def main():
@@ -110,25 +176,11 @@ def main():
         name = persona.get("name", "Unknown")
         print(f"Testing feature for persona {index}/{len(personas)}: {name}")
         interview = interview_by_name.get(name, {"summary": {}})
-        try:
-            results.append(test_product_for_persona(persona, interview, product))
-        except Exception as error:
-            print(f"Could not test {name}: {error}")
-            results.append({
-                "persona_id": persona.get("persona_id", persona.get("id", name)),
-                "persona_name": name,
-                "task": f"Evaluate {product['feature_name']}",
-                "usability_score": 3,
-                "ease_of_use_score": 3,
-                "trust_score": 3,
-                "value_for_money_score": 3,
-                "task_success": "unknown",
-                "pain_points": [],
-                "positive_points": [],
-                "recommendations": [],
-                "tester_summary": "Testing output could not be generated.",
-                "synthetic_data": True
-            })
+        results.append(test_product_for_persona(persona, interview, product))
+
+    failed = sum(1 for r in results if r["task_success"] == "generation_failed")
+    if failed:
+        print(f"\n[WARNING] {failed}/{len(results)} tests failed to generate.")
 
     save_json({
         "product": product.get("product_name"),

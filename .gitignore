@@ -1,2 +1,19 @@
+# macOS
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environments and secrets
+i_sb_vi
+practise
+
+
+# Generated database (recreated automatically on the first research run)
+*.db
+
+# Archives
 *.zip

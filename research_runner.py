@@ -104,10 +104,16 @@ def _build_analytics(
     research_run_id: int,
 ) -> Dict[str, Any]:
     """Calculate the same summary metrics as the existing analytics agent."""
-    usability = [item.get("usability_score", 0) or 0 for item in tests]
-    ease = [item.get("ease_of_use_score", 0) or 0 for item in tests]
-    trust = [item.get("trust_score", 0) or 0 for item in tests]
-    value = [item.get("value_for_money_score", 0) or 0 for item in tests]
+    def _valid_scores(field):
+        return [
+            item[field] for item in tests
+            if isinstance(item.get(field), (int, float))
+        ]
+
+    usability = _valid_scores("usability_score")
+    ease = _valid_scores("ease_of_use_score")
+    trust = _valid_scores("trust_score")
+    value = _valid_scores("value_for_money_score")
 
     success_counts = Counter(item.get("task_success", "unknown") for item in tests)
     dropoff_counts = Counter(item.get("drop_off_risk", "unknown") for item in journeys)
@@ -254,22 +260,22 @@ def run_research(
                 )
             except Exception as error:
                 print(f"[WARNING] Product evaluation failed for {persona_name}: {error}")
-                tests.append({
-                    "persona_id": persona.get("persona_id", persona.get("id", persona_name)),
-                    "persona_name": persona_name,
-                    "task": f"Evaluate {product['feature_name']}",
-                    "usability_score": 3,
-                    "ease_of_use_score": 3,
-                    "trust_score": 3,
-                    "value_for_money_score": 3,
-                    "task_success": "unknown",
-                    "pain_points": [],
-                    "positive_points": [],
-                    "recommendations": [],
-                    "tester_summary": "Testing output could not be generated.",
-                    "synthetic_data": True,
-                    "generation_error": str(error),
-                })
+                tests.append(
+                    product_testing_agent.build_failed_result(
+                        persona, product, error
+                    )
+                )
+
+        failed_tests = sum(
+            1 for item in tests if item.get("task_success") == "generation_failed"
+        )
+        if failed_tests:
+            print(
+                f"[WARNING] {failed_tests}/{len(tests)} product tests failed "
+                "to generate and are excluded from the averages."
+            )
+
+
         testing_data = {
             "product": product.get("product_name"),
             "feature": product.get("feature_name"),
