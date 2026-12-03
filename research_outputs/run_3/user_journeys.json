@@ -1,0 +1,164 @@
+{
+    "product": "aeropress pro",
+    "journeys": [
+        {
+            "stages": [
+                {
+                    "stage": "Awareness",
+                    "user_goal": "Learn about the aeropress pro and its features",
+                    "user_action": "Search online for reviews and product information",
+                    "thoughts_and_feelings": "Rahul is initially skeptical about trying a new kitchen gadget, but is drawn in by the product's promise of effortless non-stick pressing mechanism",
+                    "pain_points": [
+                        "Lack of time for meal prep",
+                        "Difficulty with traditional rolling pin method"
+                    ],
+                    "opportunities": [
+                        "Streamlining kitchen workflow",
+                        "Easy meal prep for busy professionals"
+                    ]
+                },
+                {
+                    "stage": "Consideration",
+                    "user_goal": "Weigh the pros and cons of the aeropress pro",
+                    "user_action": "Compare features and pricing with other kitchen gadgets",
+                    "thoughts_and_feelings": "Rahul is still hesitant, but is considering the product's potential to save him time and effort",
+                    "pain_points": [
+                        "Hidden transaction fees",
+                        "Complicated onboarding"
+                    ],
+                    "opportunities": [
+                        "Improved cooking technique",
+                        "Effortless non-stick pressing mechanism"
+                    ]
+                },
+                {
+                    "stage": "First use",
+                    "user_goal": "Try out the aeropress pro and see if it meets his expectations",
+                    "user_action": "Purchase the product and attempt to use it for the first time",
+                    "thoughts_and_feelings": "Rahul is initially disappointed with the product's usability, but is willing to give it another try",
+                    "pain_points": [
+                        "Difficulty with pressing plates",
+                        "Inconsistent results"
+                    ],
+                    "opportunities": [
+                        "Streamlining kitchen workflow",
+                        "Easy meal prep for busy professionals"
+                    ]
+                },
+                {
+                    "stage": "Feature/task completion",
+                    "user_goal": "Master the aeropress pro and achieve his desired results",
+                    "user_action": "Practice using the product and fine-tuning his technique",
+                    "thoughts_and_feelings": "Rahul is making progress, but still needs to overcome some challenges",
+                    "pain_points": [
+                        "Limited understanding of pressing plate alignment"
+                    ],
+                    "opportunities": [
+                        "Improved cooking technique",
+                        "Effortless non-stick pressing mechanism"
+                    ]
+                },
+                {
+                    "stage": "Post-use evaluation",
+                    "user_goal": "Assess the aeropress pro's value and make a decision about its continued use",
+                    "user_action": "Compare his experience with the product to his expectations",
+                    "thoughts_and_feelings": "Rahul is satisfied with the product's performance, but is still evaluating its worthiness",
+                    "pain_points": [
+                        "Pricing",
+                        "Lack of clear evidence of effectiveness"
+                    ],
+                    "opportunities": [
+                        "Streamlining kitchen workflow",
+                        "Easy meal prep for busy professionals"
+                    ]
+                }
+            ],
+            "overall_experience": "Rahul's experience with the aeropress pro is a mix of challenges and successes",
+            "drop_off_risk": "low",
+            "most_important_improvement": "Clear evidence of the product's effectiveness and value for money",
+            "persona_id": "Rahul Jain",
+            "persona_name": "Rahul Jain",
+            "synthetic_data": true
+        },
+        {
+            "stages": [
+                {
+                    "stage": "Awareness",
+                    "user_goal": "Learn about the Aeropress Pro and its benefits",
+                    "user_action": "Search for the Aeropress Pro on social media and online reviews",
+                    "thoughts_and_feelings": "Aarav is interested in the Aeropress Pro due to its compact design and ease of use, but is skeptical about the price",
+                    "pain_points": [
+                        "Cost"
+                    ],
+                    "opportunities": [
+                        "More affordable options",
+                        "Warranty extension"
+                    ]
+                },
+                {
+                    "stage": "Consideration",
+                    "user_goal": "Evaluate the Aeropress Pro's features and benefits",
+                    "user_action": "Read reviews and compare prices",
+                    "thoughts_and_feelings": "Aarav is weighing the pros and cons of the Aeropress Pro, considering its ease of use and compact design",
+                    "pain_points": [
+                        "Space constraints"
+                    ],
+                    "opportunities": [
+                        "Compact storage",
+                        "Space-saving design"
+                    ]
+                },
+                {
+                    "stage": "First use",
+                    "user_goal": "Try the Aeropress Pro and see if it meets his needs",
+                    "user_action": "Purchase and use the Aeropress Pro to make a perfect round roti",
+                    "thoughts_and_feelings": "Aarav is frustrated with the dough sticking issue and excessive force required to press the roti",
+                    "pain_points": [
+                        "Dough sticking to the pressing plates",
+                        "Excessive force required"
+                    ],
+                    "opportunities": [
+                        "Improve non-stick mechanism",
+                        "Provide detailed instructions"
+                    ]
+                },
+                {
+                    "stage": "Feature/task completion",
+                    "user_goal": "Complete the task of making a perfect round roti",
+                    "user_action": "Press the roti with the Aeropress Pro",
+                    "thoughts_and_feelings": "Aarav is able to complete the task, but is still frustrated with the dough sticking issue",
+                    "pain_points": [
+                        "Dough sticking to the pressing plates"
+                    ],
+                    "opportunities": [
+                        "Improve non-stick mechanism",
+                        "Provide detailed instructions"
+                    ]
+                },
+                {
+                    "stage": "Post-use evaluation",
+                    "user_goal": "Evaluate the overall experience with the Aeropress Pro",
+                    "user_action": "Reflect on the experience and consider whether to continue using the Aeropress Pro",
+                    "thoughts_and_feelings": "Aarav is satisfied with the compact design and ease of use, but is still concerned about the cost and dough sticking issue",
+                    "pain_points": [
+                        "Cost",
+                        "Dough sticking to the pressing plates"
+                    ],
+                    "opportunities": [
+                        "More affordable options",
+                        "Warranty extension",
+                        "Improve non-stick mechanism"
+                    ]
+                }
+            ],
+            "overall_experience": "Mixed experience with the Aeropress Pro",
+            "drop_off_risk": "high",
+            "most_important_improvement": "Improve non-stick mechanism",
+            "persona_id": "Aarav Jain",
+            "persona_name": "Aarav Jain",
+            "synthetic_data": true
+        }
+    ],
+    "research_run_id": 3,
+    "synthetic_data": true
+}

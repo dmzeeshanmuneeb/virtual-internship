@@ -1,0 +1,93 @@
+[
+    {
+        "user_id": "SYN_001",
+        "occupation": "Business Owner",
+        "age": 40,
+        "location_tier": "Tier-3 Town",
+        "budget_tier": "Flexible",
+        "tech_savviness": "Medium",
+        "decision_style": "Risk-Averse",
+        "interests": [
+            "Logistics",
+            "Finance & Taxes"
+        ],
+        "dealbreakers": [
+            "Hidden transaction fees",
+            "Complicated onboarding"
+        ],
+        "name": "Rahul Jain",
+        "daily_routine": "As a business owner, Rahul typically wakes up at 5:30 AM, starts his day by responding to urgent emails, and then heads to his kitchen to prepare breakfast. He usually spends around 30 minutes in the morning prepping for the day. In the evening, he reviews his day's progress, makes a to-do list for the next day, and spends some time on his finances.",
+        "payment_and_app_habits": "Rahul uses mobile apps like Paytm and Google Pay for his transactions. He's comfortable with digital payments and doesn't mind using cashback apps to get rewards. However, he's not a fan of hidden transaction fees and would prefer a seamless payment experience.",
+        "speaking_tone": "Direct and pragmatic",
+        "initial_mindset": "Rahul is skeptical about trying new kitchen gadgets, especially those that require a lot of effort or learning curve. However, if the product promises to save him time or make cooking easier, he might be willing to give it a try.",
+        "product_relevance": "As a business owner, Rahul is always on the lookout for ways to improve his productivity and efficiency in the kitchen. The aeropress pro's promise of effortless non-stick pressing mechanism resonates with him, especially considering his busy schedule.",
+        "product_needs": [
+            "Save time in meal prep",
+            "Reduce effort in cooking",
+            "Make food preparation more efficient"
+        ],
+        "product_specific_interests": [
+            "Streamlining kitchen workflow",
+            "Easy meal prep for busy professionals",
+            "Improving cooking technique"
+        ],
+        "likely_concerns": [
+            "Will it be easy to use?",
+            "Will it make a significant difference in my cooking time?",
+            "Is it worth the investment?"
+        ],
+        "feature_expectations": "Rahul expects the aeropress pro to make his life easier in the kitchen, allowing him to focus on more important tasks. He wants to be able to prepare perfect rotis every time without having to spend too much time or effort.",
+        "product_context": {
+            "product_name": "aeropress pro",
+            "feature_name": "Effortless Non-Stick Pressing Mechanism  Uniform Thickness & Zero-Rolling Design",
+            "feature_description": "Smooth, precision-aligned pressing plates with a high-leverage ergonomic handle that flattens dough balls into uniformly thin, perfectly round rotis in a single press—eliminating rolling skill barriers, wrist strain, and dough sticking.",
+            "pricing": "1000",
+            "testing_objective": "Evaluate usability, convenience, trust and user acceptance."
+        }
+    },
+    {
+        "user_id": "SYN_002",
+        "occupation": "College Student",
+        "age": 23,
+        "location_tier": "Tier-2 City",
+        "budget_tier": "Tight",
+        "tech_savviness": "High",
+        "decision_style": "Analytical",
+        "interests": [
+            "Social Media",
+            "Fast Fashion"
+        ],
+        "dealbreakers": [
+            "Mandatory credit card for trial",
+            "Too many ads"
+        ],
+        "name": "Aarav Jain",
+        "daily_routine": "Aarav is a part-time barista and a college student, juggling classes with a part-time job. He has a tight schedule and often finds himself short on time. He usually starts his day early, brewing coffee for himself and his roommates before heading off to class.",
+        "payment_and_app_habits": "Aarav is comfortable with using cash, credit cards, and mobile payments. He uses his credit card for online purchases and mobile payments for convenience. He's also active on social media and often uses apps to track his expenses.",
+        "speaking_tone": "Casual, friendly",
+        "initial_mindset": "Aarav is skeptical about spending money on a new product, especially if he's not sure if it'll fit his tight budget.",
+        "product_relevance": "As a college student, Aarav is often short on time and looking for ways to simplify his daily routine. The Aeropress Pro seems like a convenient solution for making flatbreads quickly and easily.",
+        "product_needs": [
+            "Affordability",
+            "Convenience",
+            "Ease of use"
+        ],
+        "product_specific_interests": [
+            "Non-stick mechanism",
+            "Compact design"
+        ],
+        "likely_concerns": [
+            "Cost",
+            "Warranty",
+            "Space constraints"
+        ],
+        "feature_expectations": "Aarav expects the Aeropress Pro to be easy to clean, durable, and compact enough to fit in his small kitchen.",
+        "product_context": {
+            "product_name": "aeropress pro",
+            "feature_name": "Effortless Non-Stick Pressing Mechanism  Uniform Thickness & Zero-Rolling Design",
+            "feature_description": "Smooth, precision-aligned pressing plates with a high-leverage ergonomic handle that flattens dough balls into uniformly thin, perfectly round rotis in a single press—eliminating rolling skill barriers, wrist strain, and dough sticking.",
+            "pricing": "1000",
+            "testing_objective": "Evaluate usability, convenience, trust and user acceptance."
+        }
+    }
+]

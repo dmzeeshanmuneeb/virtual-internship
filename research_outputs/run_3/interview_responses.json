@@ -1,0 +1,95 @@
+{
+    "product": "aeropress pro",
+    "questions": [
+        "What is your current method for preparing rotis, and how does it impact your daily cooking routine?",
+        "How important is uniform thickness in your rotis, and what would make you consider using a product that can achieve this?"
+    ],
+    "interviews": [
+        {
+            "persona_id": "Rahul Jain",
+            "persona_name": "Rahul Jain",
+            "transcript": [
+                {
+                    "question_number": 1,
+                    "question": "What is your current method for preparing rotis, and how does it impact your daily cooking routine?",
+                    "answer": "My current method for preparing rotis involves rolling them out with a rolling pin, which can take about 10 minutes for a batch of 6. It's time-consuming and requires a bit of skill, especially for uniform thickness. Sometimes, the dough sticks to the surface, making it a bit frustrating. If the aeropress pro can save me this time and make the process effortless, I might be interested, but I need to see some proof that it really works as advertised."
+                },
+                {
+                    "question_number": 2,
+                    "question": "How important is uniform thickness in your rotis, and what would make you consider using a product that can achieve this?",
+                    "answer": "Uniform thickness is really important for me because it affects the cooking time and the overall texture of the rotis. If one part is thicker, it can end up burning while the thinner parts remain uncooked. For a business owner like me, consistency is key, and any tool that can ensure uniform thickness would be a game-changer. However, I'd need to see some clear evidence that the aeropress pro can deliver on this promise before I'd consider giving it a try."
+                }
+            ],
+            "summary": {
+                "main_needs": [
+                    "Save time in meal prep",
+                    "Reduce effort in cooking",
+                    "Make food preparation more efficient"
+                ],
+                "positive_expectations": [
+                    "Will it be easy to use?",
+                    "Will it make a significant difference in my cooking time?",
+                    "Is it worth the investment?"
+                ],
+                "concerns": [
+                    "Will it be easy to use?",
+                    "Will it make a significant difference in my cooking time?",
+                    "Is it worth the investment?"
+                ],
+                "pricing_reaction": "neutral",
+                "feature_acceptance": "low",
+                "suggested_improvements": [
+                    "Provide clear evidence of its effectiveness",
+                    "Offer a demo or trial version to test before purchase",
+                    "Consider a more affordable price point"
+                ],
+                "overall_summary": "Rahul Jain, a business owner, is interested in the aeropress pro due to its promise of effortless non-stick pressing mechanism and uniform thickness. However, he is skeptical and needs to see clear evidence of its effectiveness and value for money."
+            },
+            "synthetic_data": true
+        },
+        {
+            "persona_id": "Aarav Jain",
+            "persona_name": "Aarav Jain",
+            "transcript": [
+                {
+                    "question_number": 1,
+                    "question": "What is your current method for preparing rotis, and how does it impact your daily cooking routine?",
+                    "answer": "Hi there! Currently, I prepare rotis by rolling them out with a rolling pin. It's a bit time-consuming, especially when I'm short on time. Sometimes, I end up with uneven thickness, which can make cooking a bit tricky. The rolling pin takes up space in my small kitchen, and it's not the most convenient tool to have around."
+                },
+                {
+                    "question_number": 2,
+                    "question": "How important is uniform thickness in your rotis, and what would make you consider using a product that can achieve this?",
+                    "answer": "Uniform thickness is pretty important for me, especially since I'm trying to cook quickly and efficiently. If a product can ensure that my rotis are evenly cooked, it would definitely make a difference. I'd be more inclined to try a new product if it promised to eliminate the hassle of uneven dough and the need for a rolling pin. However, I'm a bit concerned about the cost; with my tight budget, I'd need to be sure it's worth the investment."
+                }
+            ],
+            "summary": {
+                "main_needs": [
+                    "Affordability",
+                    "Convenience",
+                    "Ease of use"
+                ],
+                "positive_expectations": [
+                    "Ease of cleaning",
+                    "Durable build",
+                    "Compact design"
+                ],
+                "concerns": [
+                    "Cost",
+                    "Warranty",
+                    "Space constraints"
+                ],
+                "pricing_reaction": "Might consider if under $500",
+                "feature_acceptance": "High",
+                "suggested_improvements": [
+                    "More affordable options",
+                    "Warranty extension",
+                    "Compact storage"
+                ],
+                "overall_summary": "Aarav is looking for a convenient and affordable solution for making flatbreads, with a focus on ease of use and compact design. He is concerned about cost and space constraints, but is open to trying a new product if it meets his needs."
+            },
+            "synthetic_data": true
+        }
+    ],
+    "research_run_id": 3,
+    "synthetic_data": true
+}

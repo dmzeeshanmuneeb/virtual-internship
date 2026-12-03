@@ -1,0 +1,72 @@
+{
+    "product": "aeropress pro",
+    "feature": "Effortless Non-Stick Pressing Mechanism  Uniform Thickness & Zero-Rolling Design",
+    "research_run_id": 3,
+    "synthetic_data": true,
+    "overview": {
+        "total_personas": 2,
+        "completed_interviews": 2,
+        "completed_product_tests": 2,
+        "generated_journeys": 2
+    },
+    "average_scores_out_of_5": {
+        "usability": 3.0,
+        "ease_of_use": 3.5,
+        "trust": 3.0,
+        "value_for_money": 2.5
+    },
+    "task_success_distribution": {
+        "unknown": 1,
+        "failure": 1
+    },
+    "journey_drop_off_risk_distribution": {
+        "low": 1,
+        "high": 1
+    },
+    "most_common_pain_points": [
+        {
+            "point": "Dough sticking to the pressing plates",
+            "count": 1
+        },
+        {
+            "point": "Excessive force required",
+            "count": 1
+        }
+    ],
+    "most_common_interview_concerns": [
+        {
+            "concern": "Will it be easy to use?",
+            "count": 1
+        },
+        {
+            "concern": "Will it make a significant difference in my cooking time?",
+            "count": 1
+        },
+        {
+            "concern": "Is it worth the investment?",
+            "count": 1
+        },
+        {
+            "concern": "Cost",
+            "count": 1
+        },
+        {
+            "concern": "Warranty",
+            "count": 1
+        },
+        {
+            "concern": "Space constraints",
+            "count": 1
+        }
+    ],
+    "common_recommendations": [
+        {
+            "recommendation": "Improve non-stick mechanism",
+            "count": 1
+        },
+        {
+            "recommendation": "Provide detailed instructions",
+            "count": 1
+        }
+    ]
+}
