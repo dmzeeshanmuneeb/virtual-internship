@@ -1,0 +1,94 @@
+[
+    {
+        "user_id": "SYN_001",
+        "occupation": "Business Owner",
+        "age": 58,
+        "location_tier": "Tier-2 City",
+        "budget_tier": "Tight",
+        "tech_savviness": "High",
+        "decision_style": "Habitual",
+        "interests": [
+            "Finance & Taxes",
+            "Investments"
+        ],
+        "dealbreakers": [
+            "Hidden transaction fees",
+            "No human customer support"
+        ],
+        "name": "Rajesh Kumar Sharma",
+        "daily_routine": "Rajesh starts his day by checking his business finances and investments. He allocates time for online shopping to meet his business expenses. After a long day, he uses his e-commerce application to place orders for his business.",
+        "payment_and_app_habits": "Rajesh is familiar with online payment systems and uses his app's saved card details for convenient one-click payments. He expects to pay ₹15 as a convenience fee for each order.",
+        "speaking_tone": "Professional and decisive",
+        "initial_mindset": "Skeptical about the convenience fee, but interested in the Express Checkout feature.",
+        "product_relevance": "As a business owner, Rajesh is always looking for ways to streamline his online shopping process and reduce costs.",
+        "product_needs": [
+            "Streamlined checkout process",
+            "Convenience and speed",
+            "Cost-effective payment options"
+        ],
+        "product_specific_interests": [
+            "Ability to save card details for one-click payments",
+            "Real-time payment tracking",
+            "Integration with existing accounting software"
+        ],
+        "likely_concerns": [
+            "Hidden transaction fees",
+            "Potential security risks with saved card details",
+            "App compatibility with his existing devices"
+        ],
+        "feature_expectations": "The Express Checkout feature should significantly reduce checkout time and increase payment security, allowing him to focus on his business.",
+        "product_context": {
+            "product_name": "E-commerce Application",
+            "feature_name": "Express Checkout",
+            "feature_description": "Allows users to save card details for one-click payments.",
+            "pricing": "₹15 convenience fee per order",
+            "testing_objective": "Evaluate usability, convenience, payment security and user acceptance."
+        }
+    },
+    {
+        "user_id": "SYN_002",
+        "occupation": "College Student",
+        "age": 23,
+        "location_tier": "Tier-2 City",
+        "budget_tier": "Value-Conscious",
+        "tech_savviness": "High",
+        "decision_style": "Deal-Hunter",
+        "interests": [
+            "Fast Fashion",
+            "Social Media"
+        ],
+        "dealbreakers": [
+            "Mandatory credit card for trial",
+            "Too many ads"
+        ],
+        "name": "Aman Kumar Singh",
+        "daily_routine": "A typical day for Aman starts with checking social media on his phone during breakfast, followed by a 2-hour online shopping session on the e-commerce application he uses regularly. After completing his morning chores, he spends a few hours studying for his upcoming exams. In the evening, he spends time with his friends online, watching videos and browsing social media. He usually goes to bed around 11 PM.",
+        "payment_and_app_habits": "Aman is accustomed to using cashback apps and rewards programs to maximize his savings. He uses the e-commerce application frequently, and his preferred payment method is credit cards. He also uses the 'Express Checkout' feature to save time during his online shopping sessions.",
+        "speaking_tone": "Friendly and conversational",
+        "initial_mindset": "Aman is initially hesitant about trying new payment methods, but he is open to using the 'Express Checkout' feature if it saves him time and ensures secure transactions.",
+        "product_relevance": "As a college student, Aman is always on the lookout for ways to save money and time. The 'Express Checkout' feature on the e-commerce application resonates with him because it allows him to complete his online shopping sessions quickly and securely.",
+        "product_needs": [
+            "Convenience",
+            "Security",
+            "Speed"
+        ],
+        "product_specific_interests": [
+            "One-click payments",
+            "Saved payment methods",
+            "Real-time order tracking"
+        ],
+        "likely_concerns": [
+            "Credit card fees",
+            "Data security",
+            "Potential for errors during checkout"
+        ],
+        "feature_expectations": "Aman expects the 'Express Checkout' feature to be seamless, secure, and fast. He hopes that it will also allow him to save his payment details for future orders.",
+        "product_context": {
+            "product_name": "E-commerce Application",
+            "feature_name": "Express Checkout",
+            "feature_description": "Allows users to save card details for one-click payments.",
+            "pricing": "₹15 convenience fee per order",
+            "testing_objective": "Evaluate usability, convenience, payment security and user acceptance."
+        }
+    }
+]

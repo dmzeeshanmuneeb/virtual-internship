@@ -1,0 +1,58 @@
+{
+    "product": "E-commerce Application",
+    "feature": "Express Checkout",
+    "synthetic_data": true,
+    "overview": {
+        "total_personas": 2,
+        "completed_interviews": 2,
+        "completed_product_tests": 2,
+        "generated_journeys": 2
+    },
+    "average_scores_out_of_5": {
+        "usability": 3.5,
+        "ease_of_use": 3.5,
+        "trust": 3.5,
+        "value_for_money": 3.5
+    },
+    "task_success_distribution": {
+        "unknown": 1,
+        "success": 1
+    },
+    "journey_drop_off_risk_distribution": {
+        "low": 2
+    },
+    "most_common_pain_points": [
+        {
+            "point": "Aman noticed a slight delay in the payment processing",
+            "count": 1
+        },
+        {
+            "point": "He had to re-enter his saved card details",
+            "count": 1
+        }
+    ],
+    "most_common_interview_concerns": [
+        {
+            "concern": "Hidden transaction fees",
+            "count": 1
+        },
+        {
+            "concern": "Potential security risks with saved card details",
+            "count": 1
+        },
+        {
+            "concern": "App compatibility with his existing devices",
+            "count": 1
+        }
+    ],
+    "common_recommendations": [
+        {
+            "recommendation": "Consider implementing a more robust payment processing system to reduce delays",
+            "count": 1
+        },
+        {
+            "recommendation": "Provide an option to edit saved card details in the future",
+            "count": 1
+        }
+    ]
+}

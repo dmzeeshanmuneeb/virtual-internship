@@ -1,0 +1,14 @@
+{
+    "product_name": "E-commerce Application",
+    "product_description": "An online shopping application for purchasing products.",
+    "target_audience": [
+        "College Students",
+        "Working Professionals",
+        "Business Owners",
+        "Homemakers"
+    ],
+    "feature_name": "Express Checkout",
+    "feature_description": "Allows users to save card details for one-click payments.",
+    "pricing": "₹15 convenience fee per order",
+    "testing_objective": "Evaluate usability, convenience, payment security and user acceptance."
+}

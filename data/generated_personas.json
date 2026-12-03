@@ -1,0 +1,46 @@
+[
+  {
+    "user_id": "SYN_001",
+    "occupation": "Business Owner",
+    "age": 32,
+    "location_tier": "Tier-1 Metro",
+    "budget_tier": "Value-Conscious",
+    "tech_savviness": "Low",
+    "decision_style": "ROI-Focused",
+    "interests": [
+      "Local News",
+      "Finance & Taxes"
+    ],
+    "dealbreakers": [
+      "No human customer support",
+      "Complicated onboarding"
+    ],
+    "name": "Rahul Pratap Singh",
+    "daily_routine": "As a business owner, my day starts with checking local news and finance updates to stay updated on market trends, followed by a 2-hour meeting with potential clients, and ends with wrapping up taxes and financial reports.",
+    "payment_and_app_habits": "I mostly use mobile wallets like Paytm and Google Pay for transactions, and I'm not comfortable using 1-click payment apps as I worry about security and data breaches.",
+    "speaking_tone": "Polite and Slightly Cautious",
+    "initial_mindset": "I'll be open to trying new features if they improve my efficiency and save me time, but if I feel like I'm being taken for a ride or charged extra without clear value, I'll be hesitant to adopt it."
+  },
+  {
+    "user_id": "SYN_002",
+    "occupation": "College Student",
+    "age": 21,
+    "location_tier": "Tier-3 Town",
+    "budget_tier": "Tight",
+    "tech_savviness": "High",
+    "decision_style": "Trend/Peer-Driven",
+    "interests": [
+      "EdTech",
+      "Entertainment"
+    ],
+    "dealbreakers": [
+      "No free tier or student discount",
+      "Mandatory credit card for trial"
+    ],
+    "name": "Aarav Kumar Sharma",
+    "daily_routine": "I spend most of my day attending classes, studying, and attending part-time jobs to support my family, with most of my free time spent on social media and online gaming.",
+    "payment_and_app_habits": "I mostly use Paytm, Google Pay, and PhonePe for mobile payments, and I've also used various EdTech apps like Unacademy and Byju's for online courses.",
+    "speaking_tone": "Polite, enthusiastic, and slightly nervous",
+    "initial_mindset": "I'd be open to trying a new app with a free trial, but if there's a mandatory credit card requirement or no student discount, I'd be hesitant to continue."
+  }
+]
