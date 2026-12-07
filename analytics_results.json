@@ -2,32 +2,42 @@
     "product": "E-commerce Application",
     "feature": "Express Checkout",
     "synthetic_data": true,
+    "generated_at": "2026-12-03T14:27:16.696063+00:00",
     "overview": {
         "total_personas": 2,
         "completed_interviews": 2,
         "completed_product_tests": 2,
+        "failed_product_tests": 0,
         "generated_journeys": 2
     },
     "average_scores_out_of_5": {
         "usability": 3.5,
         "ease_of_use": 3.5,
-        "trust": 3.5,
-        "value_for_money": 3.5
+        "trust": 2.5,
+        "value_for_money": 3.0
     },
     "task_success_distribution": {
-        "unknown": 1,
-        "success": 1
+        "success": 1,
+        "partial": 1
     },
     "journey_drop_off_risk_distribution": {
         "low": 2
     },
     "most_common_pain_points": [
         {
-            "point": "Aman noticed a slight delay in the payment processing",
+            "point": "Mildly frustrated by the convenience fee",
             "count": 1
         },
         {
-            "point": "He had to re-enter his saved card details",
+            "point": "Concerned about potential security risks",
+            "count": 1
+        },
+        {
+            "point": "Hesitation about entering credit card details",
+            "count": 1
+        },
+        {
+            "point": "Concerns about data security",
             "count": 1
         }
     ],
@@ -47,12 +57,256 @@
     ],
     "common_recommendations": [
         {
-            "recommendation": "Consider implementing a more robust payment processing system to reduce delays",
+            "recommendation": "Consider reducing or eliminating convenience fees",
             "count": 1
         },
         {
-            "recommendation": "Provide an option to edit saved card details in the future",
+            "recommendation": "Enhance security features for saved card details",
+            "count": 1
+        },
+        {
+            "recommendation": "Provide additional security measures to alleviate concerns about data security",
+            "count": 1
+        },
+        {
+            "recommendation": "Offer an option to skip entering credit card details for first-time users",
             "count": 1
         }
-    ]
+    ],
+    "data_quality": {
+        "total_tests": 2,
+        "valid_tests": 2,
+        "failed_tests": 0,
+        "failed_personas": [],
+        "minimum_reliable_sample": 30,
+        "sample_size_adequate": false,
+        "warnings": [
+            "Only 2 valid test(s). Fewer than 30 is too small to detect reliable patterns; treat results as exploratory."
+        ]
+    },
+    "scorecard": {
+        "usability": {
+            "average": 3.5,
+            "responses": 2,
+            "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 1,
+                "5": 0
+            }
+        },
+        "ease_of_use": {
+            "average": 3.5,
+            "responses": 2,
+            "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 1,
+                "5": 0
+            }
+        },
+        "trust": {
+            "average": 2.5,
+            "responses": 2,
+            "distribution": {
+                "1": 0,
+                "2": 1,
+                "3": 1,
+                "4": 0,
+                "5": 0
+            }
+        },
+        "value_for_money": {
+            "average": 3.0,
+            "responses": 2,
+            "distribution": {
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 1,
+                "5": 0
+            }
+        }
+    },
+    "persona_comparison": [
+        {
+            "persona": "Rajesh Kumar Sharma",
+            "scores": {
+                "usability": 3.0,
+                "ease_of_use": 4.0,
+                "trust": 2.0,
+                "value_for_money": 2.0
+            }
+        },
+        {
+            "persona": "Aman Kumar Singh",
+            "scores": {
+                "usability": 4.0,
+                "ease_of_use": 3.0,
+                "trust": 3.0,
+                "value_for_money": 4.0
+            }
+        }
+    ],
+    "sentiment_analysis": {
+        "method": "keyword_based_heuristic",
+        "total_text_samples": 46,
+        "counts": {
+            "positive": 3,
+            "neutral": 41,
+            "negative": 2
+        },
+        "percentages": {
+            "neutral": 89.13,
+            "negative": 4.35,
+            "positive": 6.52
+        }
+    },
+    "journey_analysis": {
+        "drop_off_risk_distribution": {
+            "low": 2
+        },
+        "most_common_stages": [
+            {
+                "stage": "Awareness",
+                "count": 2
+            },
+            {
+                "stage": "Consideration",
+                "count": 2
+            },
+            {
+                "stage": "First use",
+                "count": 2
+            },
+            {
+                "stage": "Feature/task completion",
+                "count": 2
+            },
+            {
+                "stage": "Post-use evaluation",
+                "count": 2
+            }
+        ],
+        "total_journeys": 2
+    },
+    "executive_summary": {
+        "product": "E-commerce Application",
+        "feature": "Express Checkout",
+        "personas_generated": 2,
+        "interviews_completed": 2,
+        "product_tests_completed": 2,
+        "product_tests_failed": 0,
+        "journeys_generated": 2,
+        "overall_findings": 5,
+        "high_priority_findings": 0,
+        "top_pain_point": "Mildly frustrated by the convenience fee",
+        "overall_interpretation": "Exploratory results only. Sample size is too small for reliable conclusions."
+    },
+    "key_insights": [
+        {
+            "type": "data_quality",
+            "category": "sample_size",
+            "finding": "Only 2 valid test(s); at least 30 are recommended before drawing conclusions.",
+            "priority": "medium"
+        },
+        {
+            "type": "improvement",
+            "category": "trust",
+            "finding": "Trust may need improvement. Average score: 2.5/5.",
+            "priority": "medium"
+        },
+        {
+            "type": "improvement",
+            "category": "value_for_money",
+            "finding": "Value For Money may need improvement. Average score: 3.0/5.",
+            "priority": "medium"
+        },
+        {
+            "type": "recurring_problem",
+            "category": "user_pain_points",
+            "finding": "'Mildly frustrated by the convenience fee' was reported 1 time(s).",
+            "priority": "medium"
+        },
+        {
+            "type": "interview_concern",
+            "category": "user_concerns",
+            "finding": "'Hidden transaction fees' appeared 1 time(s) in interview summaries.",
+            "priority": "medium"
+        }
+    ],
+    "prioritized_recommendations": [
+        {
+            "recommendation": "Only 2 valid test(s); at least 30 are recommended before drawing conclusions.",
+            "reason": "sample_size",
+            "priority": "medium",
+            "source": "research_analysis"
+        },
+        {
+            "recommendation": "Trust may need improvement. Average score: 2.5/5.",
+            "reason": "trust",
+            "priority": "medium",
+            "source": "research_analysis"
+        },
+        {
+            "recommendation": "Value For Money may need improvement. Average score: 3.0/5.",
+            "reason": "value_for_money",
+            "priority": "medium",
+            "source": "research_analysis"
+        },
+        {
+            "recommendation": "'Mildly frustrated by the convenience fee' was reported 1 time(s).",
+            "reason": "user_pain_points",
+            "priority": "medium",
+            "source": "research_analysis"
+        },
+        {
+            "recommendation": "'Hidden transaction fees' appeared 1 time(s) in interview summaries.",
+            "reason": "user_concerns",
+            "priority": "medium",
+            "source": "research_analysis"
+        },
+        {
+            "recommendation": "Consider reducing or eliminating convenience fees",
+            "reason": "Repeated recommendation from product evaluations",
+            "priority": "medium",
+            "source": "synthetic_user_feedback",
+            "frequency": 1
+        },
+        {
+            "recommendation": "Enhance security features for saved card details",
+            "reason": "Repeated recommendation from product evaluations",
+            "priority": "medium",
+            "source": "synthetic_user_feedback",
+            "frequency": 1
+        },
+        {
+            "recommendation": "Provide additional security measures to alleviate concerns about data security",
+            "reason": "Repeated recommendation from product evaluations",
+            "priority": "medium",
+            "source": "synthetic_user_feedback",
+            "frequency": 1
+        },
+        {
+            "recommendation": "Offer an option to skip entering credit card details for first-time users",
+            "reason": "Repeated recommendation from product evaluations",
+            "priority": "medium",
+            "source": "synthetic_user_feedback",
+            "frequency": 1
+        }
+    ],
+    "methodology": {
+        "data_type": "AI-generated synthetic research",
+        "sentiment_method": "Keyword-based heuristic",
+        "scores_scale": "1 to 5",
+        "failed_test_handling": "Tests that failed to generate are excluded from all averages and counts, and reported under data_quality.",
+        "limitations": [
+            "Synthetic personas do not represent measured real customers.",
+            "Sentiment classification uses simple keyword matching.",
+            "Recommendations are hypotheses requiring validation.",
+            "Only 2 valid test(s). Fewer than 30 is too small to detect reliable patterns; treat results as exploratory."
+        ]
+    }
 }

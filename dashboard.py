@@ -13,12 +13,12 @@ from typing import Any
 
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
 from db_manager import (
     DB_PATH, get_connection, get_research_runs, ingest_from_json_dir, init_db
 )
+from pdf_report import generate_pdf_report
 
 # -----------------------------------------------------------------------------
 # Page setup and theme
@@ -709,78 +709,117 @@ OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 OLLAMA_MODEL = "qwen2.5:7b-instruct"
 
 
-def build_research_context(data):
+def build_research_context(data, product=None):
     """
-    Build a compact context using only the selected research run.
+    Build evidence-rich context from the currently selected research run.
+    Keep full transcript/evaluation fields instead of reducing feedback to
+    pre-extracted lists.
     """
+    def records_for(key, limit=40):
+        frame = data.get(key, pd.DataFrame())
+        if frame is None or frame.empty:
+            return []
+        frame = frame.head(limit).copy()
+        # Convert pandas/numpy nulls into JSON nulls.
+        frame = frame.astype(object).where(pd.notna(frame), None)
+        return frame.to_dict(orient="records")
 
     context = {
-        "personas": data["personas"].to_dict(orient="records"),
-        "interviews": data["interviews"].to_dict(orient="records"),
-        "product_evaluations": data["tests"].to_dict(orient="records"),
-        "journeys": data["journeys"].to_dict(orient="records"),
+        "product": {},
+        "personas": records_for("personas"),
+        "interviews": records_for("interviews"),
+        "product_evaluations": records_for("tests"),
+        "journeys": records_for("journeys"),
     }
 
-    # Avoid sending an excessively large context to the local model.
-    for key in context:
-        context[key] = context[key][:30]
+    if product is not None:
+        product_fields = [
+            "product_name", "product_description", "feature_name",
+            "feature_description", "pricing", "target_audience",
+            "testing_objective"
+        ]
+        for field in product_fields:
+            value = product.get(field)
+            if value is not None and not (isinstance(value, float) and pd.isna(value)):
+                context["product"][field] = value
 
-    return json.dumps(
-        context,
-        ensure_ascii=False,
-        indent=2,
-        default=str
-    )
+    serialized = json.dumps(context, ensure_ascii=False, default=str)
+    # Keep the request within a practical local-model context size.
+    # Do not silently cut a transcript in the middle; reduce rows by category.
+    if len(serialized) > 26000:
+        for category in ("journeys", "product_evaluations", "interviews", "personas"):
+            while len(serialized) > 26000 and len(context[category]) > 1:
+                context[category].pop()
+                serialized = json.dumps(context, ensure_ascii=False, default=str)
+
+    return serialized
 
 
 def ask_research_ai(question, research_context):
     """
-    Ask Ollama a question grounded in the selected research data.
-    Returns a structured response.
+    Ask Ollama for an evidence-based Markdown analysis.
+    Plain-text output is intentional: JSON-constrained generation often
+    causes smaller models to return shallow extraction lists.
     """
+    if not question or not question.strip():
+        raise ValueError("Please enter a research question.")
 
     system_prompt = """
-You are an AI Product Research Analyst.
+You are a senior product research analyst. You analyse the supplied
+synthetic-user research dataset and write useful, evidence-led product
+research reports.
 
-You analyze synthetic user personas, interviews, product evaluations,
-and hypothetical user journeys.
+STRICT EVIDENCE RULES
+- Use only facts present in the supplied research data.
+- These are AI-generated synthetic personas and simulated responses,
+  not real customer observations. Never describe them as real users.
+- Never invent quotes, scores, counts, motivations, demographics or events.
+- When explaining a possible reason that is not explicitly stated, label it
+  clearly as an interpretation or hypothesis.
+- Name the persona(s) supporting each important finding.
+- If the data does not contain enough evidence, say so directly.
+- Do not claim something is common or frequent unless the records support it.
+- Distinguish repeated patterns from one-person observations and conflicting
+  opinions.
 
-IMPORTANT RULES:
+ANALYSIS EXPECTATIONS
+Answer the exact question, not a generic product-research question.
+Go beyond listing feedback. Explain what the feedback means, why it may
+matter, its likely user-experience impact, and what the product team can do.
+Compare personas when relevant. Connect interview answers with evaluation
+scores, pain points, recommendations and journey stages when the data allows.
+Prioritise recommendations by user impact and explain the evidence behind
+each priority.
 
-1. Answer using ONLY the research data supplied by the user.
-2. Never invent persona opinions, feedback, scores, or statistics.
-3. If the data does not contain enough information, clearly say so.
-4. Distinguish between actual stored feedback and your interpretation.
-5. When possible, identify the persona names supporting your answer.
-6. Do not present synthetic feedback as real customer research.
-7. Identify unanswered questions that require additional research.
+OUTPUT
+Return readable Markdown, not JSON.
+Use a clear title and useful headings.
+For each major finding, include:
+1. Finding
+2. Evidence (persona names and exact/paraphrased stored feedback)
+3. Interpretation (clearly label hypotheses)
+4. Product implication
+5. Recommended action
 
-Return valid JSON in this exact structure:
-
-{
-  "answer": "Your answer",
-  "evidence": [
-    "Supporting evidence from the research data"
-  ],
-  "unresolved": false,
-  "unresolved_reason": "",
-  "follow_up_questions": [
-    "A useful additional research question"
-  ]
-}
-
-Set unresolved to true if the available data cannot answer the user's
-question sufficiently.
+Finish with a short section called "Limitations" describing what the
+available synthetic research cannot establish. Be detailed enough to be
+useful, but do not pad the answer or repeat points.
 """
 
     user_prompt = f"""
-RESEARCH DATA:
+RESEARCH DATA FOR THE SELECTED PRODUCT AND RESEARCH RUN
+The data below may contain persona profiles, complete interview transcripts,
+evaluation observations and scores, and journey hypotheses. Inspect the
+relevant records rather than relying only on summary fields.
+
 {research_context}
 
-USER QUESTION:
-{question}
+RESEARCH QUESTION
+{question.strip()}
 
-Analyze the available data and respond in the required JSON format.
+Write a detailed, evidence-backed analysis that directly answers this
+question. Do not return a bare list of problems. If the data only supports
+a limited answer, explain exactly what is missing.
 """
 
     try:
@@ -790,36 +829,55 @@ Analyze the available data and respond in the required JSON format.
                 "model": OLLAMA_MODEL,
                 "messages": [
                     {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
+                    {"role": "user", "content": user_prompt},
                 ],
                 "stream": False,
-                "format": "json",
                 "options": {
-                    "temperature": 0.2
-                }
+                    "temperature": 0.35,
+                    "num_ctx": 8192,
+                    "num_predict": 1800,
+                },
             },
-            timeout=180
+            timeout=240,
         )
-
         response.raise_for_status()
-
-        content = response.json()["message"]["content"]
-        result = json.loads(content)
-
-        return result
-
-    except requests.exceptions.ConnectionError:
-        raise RuntimeError(
-            "Ollama is not running. Start Ollama and try again."
+        response_data = response.json()
+        content = (
+            response_data.get("message", {}).get("content", "")
+            if isinstance(response_data, dict) else ""
         )
 
-    except requests.exceptions.Timeout:
-        raise RuntimeError(
-            "The AI model took too long to respond. Try again."
-        )
+        if not isinstance(content, str) or not content.strip():
+            raise RuntimeError(
+                f"Ollama returned an empty answer. Raw response: {response_data}"
+            )
 
+        # Return a consistent shape for the existing conversation UI.
+        return {
+            "answer": content.strip(),
+            "evidence": [],
+            "unresolved": False,
+            "unresolved_reason": "",
+            "follow_up_questions": [],
+        }
+
+    except requests.exceptions.ConnectionError as exc:
+        raise RuntimeError(
+            "Cannot connect to Ollama at http://localhost:11434. "
+            "Start Ollama and confirm the model is installed."
+        ) from exc
+    except requests.exceptions.Timeout as exc:
+        raise RuntimeError(
+            "Ollama took too long to respond. Try a shorter question or "
+            "reduce the amount of research data in this run."
+        ) from exc
+    except requests.exceptions.HTTPError as exc:
+        detail = response.text[:1200] if "response" in locals() else str(exc)
+        raise RuntimeError(f"Ollama HTTP error: {detail}") from exc
+    except (ValueError, KeyError) as exc:
+        raise RuntimeError(f"Could not read Ollama's response: {exc}") from exc
     except Exception as exc:
-        raise RuntimeError(f"AI questionnaire error: {exc}")
+        raise RuntimeError(f"AI questionnaire error: {exc}") from exc
 
 
 def load_open_questions(research_run_id):
@@ -906,7 +964,7 @@ def render_ai_questionnaire(data, product, research_run_id):
         st.warning("This research run does not contain enough data to query.")
         return
 
-    research_context = build_research_context(data)
+    research_context = build_research_context(data, product)
 
     # Suggested questions
     st.subheader("Suggested questions")
@@ -1010,7 +1068,7 @@ def render_ai_questionnaire(data, product, research_run_id):
                 st.write(item["question"])
 
                 st.markdown("**AI research analysis**")
-                st.write(result.get("answer", "No answer returned."))
+                st.markdown(result.get("answer") or "The model returned an empty answer.")
 
                 evidence = result.get("evidence", [])
 
@@ -1276,6 +1334,22 @@ def main() -> None:
         return
 
     st.sidebar.caption(f"Run status: {selected_run['status']}")
+    with st.sidebar:
+        st.divider()
+        pdf_bytes = generate_pdf_report(
+            product_row=product,
+            personas_df=data["personas"],
+            tests_df=data["tests"],
+            interviews_df=data["interviews"],
+            journeys_df=data["journeys"],
+        )
+        st.download_button(
+            label="📄 Download PDF Report",
+            data=pdf_bytes,
+            file_name=f"{str(product.get('product_name', 'report')).replace(' ', '_')}_report.pdf",
+            mime="application/pdf",
+            use_container_width=True,
+        )
     if selected_run["status"] != "completed":
         st.warning(f"This research run is currently marked **{selected_run['status']}**. Some outputs may be incomplete.")
 
@@ -1306,6 +1380,9 @@ def main() -> None:
             product,
             research_run_id
         )
+
+    elif page == "Research analytics":
+        render_research_analytics(product, data)
 
     elif page == "Reports":
         render_reports(product, data)
